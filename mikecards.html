@@ -1,0 +1,668 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<a href="index.html" class="back-button">← BACK TO MY ROOM</a>
+<title>Mike Cards</title>
+
+<style>
+
+    
+
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800;900&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #dceeff;
+    --light-blue: #eff7ff;
+    --baby-blue: #b9dcf8;
+    --blue: #82b9e8;
+    --dark-blue: #416b96;
+    --navy: #294b70;
+    --white: #ffffff;
+    --lavender: #dcd6ff;
+    --pink: #f7dce9;
+}
+.back-button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: white;
+    color: #416b96;
+    border: 3px solid white;
+    border-radius: 18px;
+    font-family: 'Baloo 2', cursive;
+    font-size: 16px;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 5px 0 #82b9e8;
+    transition: 0.2s;
+}
+
+.back-button:hover {
+    transform: translateY(-3px);
+}
+body {
+    margin: 0;
+    font-family: 'Nunito', sans-serif;
+    background: var(--background);
+    color: var(--navy);
+    text-align: center;
+
+    background-image:
+        radial-gradient(#ffffff 2px, transparent 2px);
+    background-size: 35px 35px;
+}
+
+h1 {
+    margin-top: 35px;
+    margin-bottom: 5px;
+    font-family: 'Baloo 2', cursive;
+    font-size: 58px;
+    font-weight: 800;
+    color: var(--dark-blue);
+
+    text-shadow:
+        3px 3px 0 var(--white),
+        5px 5px 0 var(--baby-blue);
+}
+
+p {
+    color: var(--dark-blue);
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.deck {
+    width: 220px;
+    height: 310px;
+    margin: 40px auto;
+    perspective: 1200px;
+    cursor: pointer;
+}
+
+.card {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition:
+        transform 0.8s cubic-bezier(0.4, 0.2, 0.2, 1);
+    transform-origin: center center;
+}
+
+.card.flipped {
+    transform: rotateY(180deg);
+}
+
+.front,
+.back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    border-radius: 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.back {
+    background:
+        linear-gradient(
+            145deg,
+            #a8d6fa,
+            #78b5e8,
+            #b8caff
+        );
+
+    border: 7px solid var(--white);
+
+    box-shadow:
+        0 7px 0 #7ca8d3,
+        0 12px 25px rgba(65, 107, 150, 0.2);
+
+    z-index: 2;
+    transform: rotateY(0deg);
+    overflow: hidden;
+}
+
+.back::before {
+    content: "FLIP";
+    position: absolute;
+    top: 55px;
+
+    font-family: 'Baloo 2', cursive;
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--white);
+
+    text-shadow:
+        3px 3px 0 var(--dark-blue);
+
+    transform: rotate(-8deg);
+}
+
+.back::after {
+    content: "7";
+    position: absolute;
+    bottom: 20px;
+
+    font-family: 'Baloo 2', cursive;
+    font-size: 90px;
+    font-weight: 800;
+    color: var(--white);
+
+    text-shadow:
+        4px 4px 0 var(--dark-blue);
+
+    transform: rotate(8deg);
+}
+
+.front {
+    background: var(--light-blue);
+    border: 7px solid var(--white);
+    color: var(--navy);
+
+    transform: rotateY(180deg);
+
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    padding: 20px;
+    overflow: hidden;
+
+    box-shadow:
+        0 7px 0 var(--baby-blue),
+        0 12px 25px rgba(65, 107, 150, 0.2);
+
+    z-index: 1;
+}
+
+.card-type {
+    font-family: 'Baloo 2', cursive;
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    color: var(--dark-blue);
+    line-height: 1.15;
+
+    overflow-wrap: break-word;
+    max-width: 100%;
+    width: 100%;
+    flex-shrink: 0;
+}
+
+.card-text {
+    font-family: 'Nunito', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.25;
+    color: var(--navy);
+
+    overflow-wrap: break-word;
+    max-width: 100%;
+    width: 100%;
+    flex-shrink: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.reward {
+    color: #579b83;
+}
+
+.punishment {
+    color: #d77b9e;
+}
+
+button {
+    border: 3px solid var(--white);
+    padding: 12px 28px;
+    margin: 8px;
+
+    border-radius: 18px;
+
+    background: var(--light-blue);
+    color: var(--dark-blue);
+
+    font-family: 'Baloo 2', cursive;
+    font-size: 17px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 5px 0 var(--blue),
+        0 7px 12px rgba(65, 107, 150, 0.15);
+
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    background: var(--white);
+    box-shadow:
+        0 7px 0 var(--blue),
+        0 10px 15px rgba(65, 107, 150, 0.15);
+}
+
+button:active {
+    transform: translateY(3px);
+
+    box-shadow:
+        0 2px 0 var(--blue);
+}
+
+button:disabled {
+    background: #d3e1ee;
+    color: #91a8bd;
+    border-color: var(--white);
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+#count {
+    font-family: 'Baloo 2', cursive;
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--dark-blue);
+    margin-top: 25px;
+}
+
+.shuffle {
+    animation: shuffle 0.7s;
+}
+
+@keyframes shuffle {
+    0% {
+        transform: translateX(0) rotate(0);
+    }
+
+    25% {
+        transform: translateX(-60px) rotate(-10deg);
+    }
+
+    50% {
+        transform: translateX(60px) rotate(10deg);
+    }
+
+    75% {
+        transform: translateX(-30px) rotate(-5deg);
+    }
+
+    100% {
+        transform: translateX(0) rotate(0);
+    }
+}
+
+.win {
+    animation: win 1s infinite alternate;
+}
+
+@keyframes win {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.08);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>
+    Virtual Mike Cards
+</h1>
+
+<p>
+    For When We Don't Have in Person Mike Cards
+</p>
+
+<div class="deck" id="deck">
+
+    <div class="card" id="card">
+
+        <div class="back">
+        </div>
+
+        <div class="front">
+
+            <div
+                class="card-type"
+                id="type">
+            </div>
+
+            <div
+                class="card-text"
+                id="text">
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div>
+
+    <button onclick="shuffleDeck()">
+        SHUFFLE
+    </button>
+
+    <button
+        id="flipButton"
+        onclick="flipCard()">
+        FLIP CARD
+    </button>
+
+    <button onclick="resetGame()">
+        RESET
+    </button>
+
+</div>
+
+<p id="count">
+    Cards remaining: 20
+</p>
+
+<script>
+
+let cards = [
+
+    {
+        type: "Flip 7 Power Couple",
+        text: "You only need 5 cards to Flip 7"
+    },
+
+    {
+        type: "SCAM ALERT",
+        text: "Everyone Loses 10 points"
+    },
+
+    {
+        type: "Alice's Shiny Party Hat Wobbuffet",
+        text: "When someone gets an action card, you can make it target you and reflect it to another person"
+    },
+
+    {
+        type: "Stranded in New Haven",
+        text: "Everyone's back in the game, everyone gets a second chance and a divided by 2 card"
+    },
+
+    {
+        type: "999",
+        text: "This card count as the number card 9. You can flip 7 with 3 number 9 cards"
+    },
+
+    {
+        type: "Calvin",
+        text: "You get a second chance but all action cards must target you"
+    },
+
+    {
+        type: "Joe",
+        text: "You can not stay you must hit until you flip 7"
+    },
+
+    {
+        type: "Oppsite day",
+        text: "After getting 3 cards you bust with a unique card and safe with a duplicate card"
+    },
+
+    {
+        type: "Future Sight",
+        text: "Before getting a card you must predict what number you get. Guessing the correct number will give you double the points"
+    },
+
+    {
+        type: "Mayor",
+        text: "Ask for a shiny whatever card to swap with. Person gettiing their card swapped can take a card of player's choice"
+    },
+
+    {
+        type: "Train has no petal",
+        text: "From now on when someone hits they get two cards instead of one exceot fir the person with this card. Flip 7 now worth 20 points "
+    },
+
+    {
+        type: "Main Character Energy",
+        text: "Everyone must compliment you before their next turn"
+    },
+
+    {
+        type: "Unofficial Mayor",
+        text: "Control who goes first for the next 3 rounds."
+    },
+
+    {
+        type: "Economic Crisis",
+        text: "Double everyone's points except yours."
+    },
+
+    {
+        type: "CEO of Gambling",
+        text: "Flip another card without risking your current points."
+    },
+
+    {
+        type: "DOUBLE IT AND GIVE IT TO THE NEXT PERSON",
+        text: "When a action card is targetting you, you can doubled it passed to the next player."
+    },
+
+    {
+        type: "The Multiverse",
+        text: "Everyone swaps seats and changes their player identity for one round."
+    },
+
+];
+
+let deck = [...cards];
+
+let flipped = false;
+
+function fitText(element, maxSize, minSize) {
+
+    let size = maxSize;
+
+    element.style.fontSize = size + "px";
+
+    while (
+        (
+            element.scrollHeight > element.clientHeight ||
+            element.scrollWidth > element.clientWidth
+        ) &&
+        size > minSize
+    ) {
+
+        size--;
+
+        element.style.fontSize = size + "px";
+
+    }
+
+}
+
+
+function shuffleDeck() {
+
+    if (flipped) {
+
+        resetCard();
+
+    }
+
+    let deckElement =
+        document.getElementById("deck");
+
+    deckElement.classList.remove("shuffle");
+
+    void deckElement.offsetWidth;
+
+    deckElement.classList.add("shuffle");
+
+    for (
+        let i = deck.length - 1;
+        i > 0;
+        i--
+    ) {
+
+        let j =
+            Math.floor(
+                Math.random() * (i + 1)
+            );
+
+        let temp = deck[i];
+
+        deck[i] = deck[j];
+
+        deck[j] = temp;
+
+    }
+
+    updateCount();
+
+}
+
+function flipCard() {
+
+    if (deck.length === 0) {
+
+        alert("No cards left!");
+
+        return;
+
+    }
+
+    if (flipped) {
+
+        return;
+
+    }
+
+    let selectedCard =
+        deck.pop();
+
+    let type =
+        document.getElementById("type");
+
+    let text =
+        document.getElementById("text");
+
+    type.textContent =
+        selectedCard.type;
+
+    text.textContent =
+        selectedCard.text;
+
+    type.style.fontSize = "20px";
+
+    text.style.fontSize = "22px";
+
+    if (
+        selectedCard.type === "REWARD"
+    ) {
+
+        type.className =
+            "card-type reward";
+
+    }
+
+    else if (
+        selectedCard.type === "PUNISHMENT"
+    ) {
+
+        type.className =
+            "card-type punishment";
+
+    }
+
+    else {
+
+        type.className =
+            "card-type";
+
+    }
+
+
+    fitText(type, 20, 12);
+
+    fitText(text, 22, 12);
+
+    let card =
+        document.getElementById("card");
+
+    card.classList.add("flipped");
+
+    flipped = true;
+
+    document.getElementById(
+        "flipButton"
+    ).disabled = true;
+
+    updateCount();
+
+}
+
+function resetCard() {
+
+    let card =
+        document.getElementById("card");
+
+    card.classList.remove("flipped");
+
+    flipped = false;
+
+    document.getElementById(
+        "flipButton"
+    ).disabled = false;
+
+}
+
+function resetGame() {
+
+    deck = [...cards];
+
+    resetCard();
+
+    shuffleDeck();
+
+    updateCount();
+
+}
+
+function updateCount() {
+
+    document.getElementById(
+        "count"
+    ).textContent =
+        "Cards remaining: "
+        + deck.length;
+
+}
+
+shuffleDeck();
+
+</script>
+
+</body>
+</html>

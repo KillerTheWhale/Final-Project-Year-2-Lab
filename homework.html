@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HOMEWORK TRACKER</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main class="app">
+
+    <header class="top-bar">
+        <a href="index.html" class="back-button">← MY ROOM</a>
+    </header>
+
+    <section class="welcome">
+
+        <p class="eyebrow">✦ Homework for the Week ✦</p>
+
+        <h1>Homework Tracker</h1>
+
+        <p class="intro">
+            One task at a time. You've got this!
+        </p>
+
+    </section>
+
+    <section class="homework-section">
+
+        <div class="section-heading">
+
+            <div>
+                <p class="eyebrow">YOUR TO-DO LIST</p>
+                <h2>What do you need to do?</h2>
+            </div>
+
+            <div class="task-count" id="taskCount">
+                0 TASKS
+            </div>
+
+        </div>
+
+        <div class="homework-input">
+
+            <input
+                type="text"
+                id="homeworkInput"
+                placeholder="Example: Finish typography assignment"
+                maxlength="100"
+                autocomplete="off"
+            >
+
+            <button id="addHomeworkBtn" class="main-button">
+                + ADD TASK
+            </button>
+
+        </div>
+
+        <div class="progress-track">
+
+            <div
+                class="progress-fill"
+                id="progressFill">
+            </div>
+
+        </div>
+
+        <p id="progressText">0% completed</p>
+
+        <p id="xpCount">0 XP</p>
+
+        <div
+            id="homeworkList"
+            class="homework-list"
+            aria-live="polite">
+        </div>
+
+        <p id="emptyMessage" class="empty-message">
+            Your homework list is empty. Add your first task above!
+        </p>
+
+    </section>
+
+    <section class="task-section">
+
+        <div class="task-panel">
+
+            <p class="eyebrow">✦ RANDOM ASSIGNMENT ✦</p>
+
+
+            <div class="question-mark" id="questionMark">
+                ?
+            </div>
+
+
+            <h2 id="questTitle">
+                What should you do?
+            </h2>
+
+
+            <p id="questDescription"></p>
+
+
+            <button
+                id="generateBtn"
+                class="main-button generate-button">
+
+                GENERATE ASSIGNMENT
+
+            </button>
+
+
+            <p class="quest-note" id="questNote">
+                Your unfinished homework can become a random quest!
+            </p>
+
+        </div>
+
+    </section>
+
+    <footer>
+        <p>Gotta Work ✦</p>
+    </footer>
+
+
+</main>
+
+<div
+    id="toast"
+    class="toast"
+    role="status"
+    aria-live="polite">
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>

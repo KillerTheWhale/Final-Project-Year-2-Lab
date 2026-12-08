@@ -1,0 +1,410 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #dceeff;
+    --wall: #eff7ff;
+    --light-blue: #d3eaff;
+    --baby-blue: #b9dcf8;
+    --blue: #82b9e8;
+    --dark-blue: #416b96;
+    --navy: #294b70;
+    --white: #ffffff;
+}
+
+body {
+    margin: 0;
+    font-family: 'Nunito', sans-serif;
+    background: var(--background);
+    overflow: hidden;
+}
+
+.room {
+    width: 100vw;
+    height: 100vh;
+    min-height: 500px;
+    position: relative;
+    overflow: hidden;
+    background: var(--wall);
+}
+
+.wall {
+    position: absolute;
+    width: 100%;
+    height: 90%;
+    top: 0;
+    background-color: #dceeff;
+    background-image: radial-gradient(
+        circle,
+        rgba(255,255,255,0.85) 4px,
+        transparent 4px
+    );
+    background-size: 45px 45px;
+    z-index: 0;
+}
+
+.floor {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 10%;
+    background: #b9d9f2;
+    border-top: 8px solid #a3c9e9;
+    z-index: 1;
+}
+
+.window {
+    position: absolute;
+    top: 35px;
+    left: 75px;
+    width: 270px;
+    height: 220px;
+    background: #a9dafa;
+    border: 12px solid white;
+    border-radius: 15px;
+    box-shadow: 0 7px 15px rgba(65,107,150,0.18);
+    overflow: hidden;
+    z-index: 2;
+}
+
+.window-sky {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        #a8dcfa,
+        #d4efff
+    );
+}
+
+.window::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 8px;
+    height: 100%;
+    background: white;
+    transform: translateX(-50%);
+    z-index: 3;
+}
+
+.window::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 8px;
+    background: white;
+    transform: translateY(-50%);
+    z-index: 3;
+}
+
+.window-cloud {
+    position: absolute;
+    width: 65px;
+    height: 23px;
+    background: white;
+    border-radius: 30px;
+}
+
+.window-cloud::before {
+    content: "";
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: white;
+    border-radius: 50%;
+    top: -15px;
+    left: 10px;
+}
+
+.window-cloud::after {
+    content: "";
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    background: white;
+    border-radius: 50%;
+    top: -10px;
+    right: 8px;
+}
+
+.cloud-one {
+    top: 45px;
+    left: 20px;
+}
+
+.cloud-two {
+    bottom: 35px;
+    right: 15px;
+    transform: scale(0.8);
+}
+
+.window-sill {
+    position: absolute;
+    bottom: -8px;
+    left: -10px;
+    width: calc(100% + 20px);
+    height: 13px;
+    background: white;
+    border-radius: 5px;
+    z-index: 4;
+}
+
+.clock-link {
+    position: absolute;
+    top: 65px;
+    right: 300px;
+    width: 150px;
+    z-index: 3;
+    transition: transform 0.2s ease;
+}
+
+.clock-png {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 5px 8px rgba(65,107,150,0.18));
+}
+
+.clock-link:hover {
+    transform: translateY(-6px);
+}
+
+.moving-character {
+    position: absolute;
+    width: 120px;
+    height: auto;
+    z-index: 15;
+    transition: left 3s ease, top 3s ease;
+}
+
+.desk {
+    position: absolute;
+    left: 50%;
+    bottom: 25%;
+    transform: translateX(-50%);
+    width: 570px;
+    height: 35px;
+    background: #8abbe8;
+    border-radius: 12px;
+    border: 3px solid #75a9d9;
+    box-shadow: 0 7px 12px rgba(65,107,150,0.15);
+    z-index: 3;
+}
+
+.desk::before {
+    content: "";
+    position: absolute;
+    left: 30px;
+    top: 30px;
+    width: 25px;
+    height: 190px;
+    background: #79aeda;
+    border-radius: 0 0 8px 8px;
+}
+
+.desk::after {
+    content: "";
+    position: absolute;
+    right: 30px;
+    top: 30px;
+    width: 25px;
+    height: 190px;
+    background: #79aeda;
+    border-radius: 0 0 8px 8px;
+}
+
+.flip-link {
+    position: absolute;
+    left: calc(50% - 240px);
+    bottom: calc(25% + 25px);
+    width: 80px;
+    z-index: 6;
+}
+
+.desk-png {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 4px 4px rgba(65,107,150,0.2));
+    transition: transform 0.2s ease;
+}
+
+.flip-link:hover .desk-png {
+    transform: translateY(-6px) rotate(-4deg);
+}
+#jam {
+    width: 500px;
+    height: auto;
+}
+#mimikyu {
+    width: 200px;
+    height: auto;
+}
+#squidward {
+    width: 200px;
+    height: auto;
+}
+.laptop-link {
+    position: absolute;
+    left: 50%;
+    bottom: 25%;
+    transform: translateX(-50%);
+    display: block;
+    width: 250px;
+    height: auto;
+    z-index: 6;
+    transition: transform 0.2s ease;
+}
+
+.laptop-png {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 5px 5px rgba(65,107,150,0.2));
+}
+
+.laptop-link:hover {
+    transform: translateX(-50%) translateY(-6px);
+}
+
+@media (max-width: 700px) {
+
+    .window {
+        left: 20px;
+        top: 25px;
+        width: 190px;
+        height: 160px;
+    }
+
+    .clock-link {
+        right: 25px;
+        top: 45px;
+        width: 75px;
+    }
+
+    .desk {
+        width: 90%;
+    }
+
+    .laptop-link {
+        width: 190px;
+    }
+
+    .flip-link {
+        left: 12%;
+        width: 60px;
+    }
+
+    .rug {
+        width: 75%;
+    }
+
+    .chair {
+        left: auto;
+        right: 5%;
+        transform: scale(0.7);
+        transform-origin: bottom right;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="room">
+    <div class="wall"></div>
+    <div class="floor"></div>
+
+
+    <div class="window">
+        <div class="window-sky">
+            <div class="window-cloud cloud-one"></div>
+            <div class="window-cloud cloud-two"></div>
+        </div>
+        <div class="window-sill"></div>
+    </div>
+
+    <a href="clock.html" class="clock-link">
+        <img src="clock.png" class="clock-png" alt="Clock">
+    </a>
+    <img src="jam.png" class="moving-character" id="jam" alt="Jam">
+    <img src="squidward.png" class="moving-character" id="squidward" alt="Squidward">
+
+ 
+    <img src="mimikyu.png" class="moving-character" id="mimikyu" alt="Mimikyu">
+
+    <div class="desk"></div>
+
+    <a href="mikecards.html" class="flip-link">
+        <img src="Flip7.png" class="desk-png" alt="Flip 7 Cards">
+    </a>
+
+
+    <a href="homework.html" class="laptop-link">
+        <img src="laptop.png" class="laptop-png" alt="Laptop">
+    </a>
+    <div class="chair">
+        <div class="chair-back"></div>
+        <div class="chair-seat"></div>
+        <div class="chair-leg"></div>
+    </div>
+
+</div>
+
+<script>
+
+const room = document.querySelector(".room");
+
+const characters = [
+    document.getElementById("jam"),
+    document.getElementById("squidward"),
+    document.getElementById("mimikyu")
+];
+
+function moveCharacter(character) {
+
+    const maxX = Math.max(0, room.clientWidth - character.offsetWidth);
+    const maxY = Math.max(0, room.clientHeight - character.offsetHeight);
+
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
+
+    character.style.left = randomX + "px";
+    character.style.top = randomY + "px";
+}
+
+window.addEventListener("load", () => {
+    characters.forEach((character, index) => {
+        moveCharacter(character);
+        setInterval(() => {
+            moveCharacter(character);
+        }, 3000 + index * 1000);
+
+    });
+
+});
+
+
+</script>
+
+</body>
+</html>
